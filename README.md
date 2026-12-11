@@ -35,6 +35,7 @@
   - Bridge screening with evidence levels;
   - *Which clock binds?* counterfactual critical-path verdicts with ex-ante durations, the sign-stability rule for interval dates and a reactive-downstream sensitivity check;
   - screening-workbook validation: formula errors, uncalculated cells, dropdown compliance, links between sheets, override logs, verdict consistency;
+  - *Repair-Binding* for activity networks under interval uncertainty: Binding / Cannot bind / Undetermined for each clock (two-evaluation test of Theorem 1, exact branch-and-bound witness search, documented-miss rule, OR nodes, dependency releases and cycles), robust after-S test and greedy successions (`clockbind repairbind`, MCP tool `repair_binding`);
   - P3 multi-arm overlap weights (diagnostics, estimability gates, CR2 contrasts, cluster bootstrap);
   - P1 conjoint AMCEs with CR2 by respondent.
 - **Paper 1 · DCE:** choice/design diagnostics; explicit outside-option MNL; Swait--Louviere relative-scale/preference-equality diagnostics; simulated-ML mixed logit; hierarchical-Bayes multinomial logit with respondent part-worths.
@@ -60,7 +61,7 @@ ClockBind includes a local tool server (Model Context Protocol). It runs on your
 
 Needs Python 3.10 or later (the Mac installer uses the newest Python it finds; Apple's built-in 3.9 runs everything except the chat tools).
 
-Tools include `bridge_validate`, `audit_documents`, `statistics_run`, `binding_verdicts`, `privacy_scan`, `export_ai_safe`, `doctoral_capabilities`, `preregistration_snapshot`, `publication_consistency_audit`, `verify_package`, `coder_agreement`, `freeze_gates` (asks for explicit confirmation), and `verify_references`. Full detailed results and manifests stay in `~/ClockBind_runs`; chat-facing responses are intentionally bounded.
+Tools include `bridge_validate`, `audit_documents`, `statistics_run`, `binding_verdicts`, `privacy_scan`, `export_ai_safe`, `repair_binding`, `doctoral_capabilities`, `preregistration_snapshot`, `publication_consistency_audit`, `verify_package`, `coder_agreement`, `freeze_gates` (asks for explicit confirmation), and `verify_references`. Full detailed results and manifests stay in `~/ClockBind_runs`; chat-facing responses are intentionally bounded.
 
 If your study rules say that no case data may reach an AI tool (not even pseudonymised), use only `export_ai_safe`, `audit_documents` (aggregate counts) and `verify_package` with study files, and run everything else in the Studio or on the command line.
 
@@ -83,6 +84,9 @@ clockbind workbook check --data screening.xlsx          # integrity before analy
 clockbind binding template --output timeline.xlsx      # timeline input with an example
 clockbind binding run --data timeline.xlsx              # which clock binds? verdicts
 clockbind binding run --data timeline.xlsx --zero-as-documented   # sensitivity only: accept every ex-ante 0
+clockbind repairbind template --output network.json  # Repair-Binding network specification with an example
+clockbind repairbind run --spec network.json           # Binding / Cannot bind / Undetermined for every clock
+clockbind repairbind run --spec network.json --documented-miss   # the miss is on record (Corollary 1)
 clockbind p4 template --output timeline_p4.xlsx           # Protocol 4.0 input template (six clocks, revealed steps, layers)
 clockbind p4 run --data timeline_p4.xlsx                 # Protocol 4.0 verdicts (institutional clock, revealed-in-process rule, claim ceiling)
 clockbind p4 run --data timeline_p4.xlsx --merge-institutional   # sensitivity: v3.4 clock set

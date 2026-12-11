@@ -1,0 +1,24 @@
+{
+  "_note": "Synthetic example (days). Each clock has a documented duration interval [a, b] and an ex-ante (expected) duration interval [l, u]. 'Funds' is an OR node: funds arrive through the bank loan or the lease, whichever comes first. The lease edge carries a dependency release: from day 30 on, equipment shipping no longer waits for the lease decision.",
+  "clocks": [
+    {"id": "Loan",     "a": 35, "b": 50, "l": 25, "u": 30},
+    {"id": "Lease",    "a": 30, "b": 45, "l": 20, "u": 25},
+    {"id": "Shipping", "a": 14, "b": 21, "l": 10, "u": 14},
+    {"id": "FitOut",   "a": 20, "b": 30, "l": 20, "u": 25},
+    {"id": "Training", "a": 5,  "b": 7,  "l": 5,  "u": 5}
+  ],
+  "or_nodes": ["Funds"],
+  "edges": [
+    {"from": "Loan",     "to": "Funds"},
+    {"from": "Lease",    "to": "Funds"},
+    {"from": "Funds",    "to": "Shipping"},
+    {"from": "Lease",    "to": "Shipping", "release": 30},
+    {"from": "Shipping", "to": "Training"},
+    {"from": "FitOut",   "to": "Training"}
+  ],
+  "required": ["Training"],
+  "window": [60, 65],
+  "documented_miss": false,
+  "durations": {"Loan": 48, "Lease": 44, "Shipping": 20, "FitOut": 28, "Training": 6},
+  "ex_ante":   {"Loan": 28, "Lease": 22, "Shipping": 12, "FitOut": 22, "Training": 5}
+}

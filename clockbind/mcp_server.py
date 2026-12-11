@@ -149,6 +149,18 @@ def build_server():
         return _json.dumps(_egt.run(_json.loads(spec_json)), indent=2)
 
     @mcp.tool()
+    def repair_binding(spec_json: str) -> str:
+        """Repair-Binding verdicts for an activity network under interval uncertainty: for each clock, Binding (binds in
+        every admissible state; Theorem 1), Cannot bind (in none; exact branch-and-bound witness search), Undetermined
+        (with a witness state) or Not determined (computational limit). Supports OR nodes, dependency releases, cycles,
+        a documented miss (Corollary 1), the robust after-S test and greedy successions at point durations.
+        `spec_json`: {"clocks":[{"id","a","b","l","u"}], "or_nodes":[...], "edges":[{"from","to","release"?}],
+        "required":[...], "window":[W_min,W_max], "documented_miss"?, "budget"?, "relieved"?, "durations"?, "ex_ante"?}."""
+        import json as _json
+        from .stats import repairbind as _rb
+        return _json.dumps(_rb.run(_json.loads(spec_json)), indent=2, default=str)
+
+    @mcp.tool()
     def doctoral_capabilities() -> str:
         """List the installed Paper 1--4 and Bridge analysis engines. This exposes capability metadata only; no research data are read."""
         from .analysis import REGISTRY

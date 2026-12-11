@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 (2026-12-11)
+- **Repair-Binding engine** (`clockbind.stats.repairbind`, CLI `clockbind repairbind run | template`, MCP tool `repair_binding`). For each clock of an activity network with OR nodes, dependency releases and cycles, and with interval durations, interval ex-ante durations and an interval deadline: **Binding** (two network evaluations, Theorem 1), **Cannot bind** or **Undetermined** (exact branch-and-bound witness search over the other clocks, Theorem 2 and Appendix B; a witness state is reported), **Not determined (computational limit)** when the box budget is reached (never reported as Cannot bind), and **Inconsistent evidence** when a documented miss is impossible. `--documented-miss` applies Corollary 1. Optional: robust after-S test (Corollary 6) and all greedy successions at point durations, with a flag when successions end at different completion times.
+- Outputs: verdict table with C1, C2, T(a), T(b), T*_k(b,u), boxes searched and the witness; Excel, Markdown, JSON and the run manifest.
+- Validation: exact agreement with an independent R reference on 1,203 clock cases (`validation/repairbind/`); tests in `tests/test_repairbind.py`.
+- Example network: `examples/repairbind_example.json`.
+
 ## 2.1.0 (2026-11-14)
 - `clockbind.stats.egba_time` and MCP tool `egba_time` (EGBA-Time); worked example tests/egba_time_example.json.
 - `clockbind.stats.surveyplan` and MCP tool `survey_plan`: shared-survey sample-size planner (same formulas and numbers as Quartile).
