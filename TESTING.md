@@ -1,4 +1,10 @@
-# Testing record: ClockBind 1.4.0
+# Testing record: ClockBind
+
+## 2.2.1 — 12 December 2026
+- `pytest tests` (Python 3.11): 154 passed, 2 skipped (optional factor_analyzer comparison).
+- `clockbind validate all` (R 4.3.3): 50 of 50 comparisons with R reference functions pass; see VALIDATION.md.
+- Repair-Binding (unchanged since 2.2.0): exact agreement with the independent R reference on 1,203 clock cases (`validation/repairbind/`).
+
 
 ## 1.4.0 — 4 October 2026
 - Clean environment (Python 3.11, no factor_analyzer, no scikit-learn): `pip install ".[test]"`, `pytest tests` → 127 passed, 2 skipped (factor_analyzer comparison; optional component).

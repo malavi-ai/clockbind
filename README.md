@@ -121,7 +121,7 @@ clockbind audit docs --data folder --list-files               # opt in to local 
 In the Studio: **Bridge → Any personal data?** Drop Word, PDF, Excel, CSV, text or zip files. Google Docs must be downloaded first (select the files in Drive → Download gives a zip with Word/Excel copies). The CLI is safe-by-default: it prints aggregate counts only; file names are shown in the local Excel/PDF report, or in the terminal only with `--list-files`. Nested zip files are read locally with archive-size limits.
 
 ## Citing
-> Alavi, S. M. (2026). *ClockBind: a reproducible statistics studio for doctoral research* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23019192
+> Alavi, S. M. (2026). *ClockBind: a reproducible statistics studio for doctoral research* (Version 2.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25100815
 
 Cite the exact version you used. Each release has its own version DOI; the concept DOI https://doi.org/10.5281/zenodo.22989932 always points to the latest version.
 
@@ -141,7 +141,7 @@ Developed with the assistance of Claude (Anthropic); see [AI_ASSISTANCE.md](AI_A
 
 ## Local statistics CLI
 
-ClockBind 1.2.1 exposes the same registered analyses used by Studio through an auto-discovered `stats` plugin. Data stay on the local computer.
+ClockBind exposes the same registered analyses used by Studio through an auto-discovered `stats` plugin. Data stay on the local computer.
 
 ```bash
 clockbind stats list

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1 (2026-12-12)
+- Maintenance and documentation release; no computational engine changed, so every verdict and statistic of 2.2.0 is reproduced unchanged.
+- Validation record regenerated with `clockbind validate all` (R 4.3.3): 50 of 50 checks pass (VALIDATION.md).
+- Test suite: 154 passed, 2 skipped (optional factor_analyzer comparison) — see TESTING.md.
+- README: citation example now names version 2.2.0 and its version DOI (10.5281/zenodo.25100815); outdated version reference in the statistics CLI section removed.
+- CITATION.cff and package version updated to 2.2.1.
+
 ## 2.2.0 (2026-12-11)
 - **Repair-Binding engine** (`clockbind.stats.repairbind`, CLI `clockbind repairbind run | template`, MCP tool `repair_binding`). For each clock of an activity network with OR nodes, dependency releases and cycles, and with interval durations, interval ex-ante durations and an interval deadline: **Binding** (two network evaluations, Theorem 1), **Cannot bind** or **Undetermined** (exact branch-and-bound witness search over the other clocks, Theorem 2 and Appendix B; a witness state is reported), **Not determined (computational limit)** when the box budget is reached (never reported as Cannot bind), and **Inconsistent evidence** when a documented miss is impossible. `--documented-miss` applies Corollary 1. Optional: robust after-S test (Corollary 6) and all greedy successions at point durations, with a flag when successions end at different completion times.
 - Outputs: verdict table with C1, C2, T(a), T(b), T*_k(b,u), boxes searched and the witness; Excel, Markdown, JSON and the run manifest.
