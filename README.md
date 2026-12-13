@@ -3,19 +3,19 @@
 # ClockBind
 [![DOI](https://zenodo.org/badge/1390144757.svg)](https://doi.org/10.5281/zenodo.22989932)
 
-**A local-first doctoral research operating system.** ClockBind combines evidence governance, Bridge classification, statistics, discrete-choice modelling, longitudinal measurement, configurational/panel analysis, qualitative case/process-tracing support, reproducibility and publication control.
+**A local-first research workstation for reproducible statistics and evidence governance.** ClockBind combines case screening with evidence levels, counterfactual timing analysis (*which clock binds?*), statistics, discrete-choice modelling, longitudinal measurement, configurational/panel analysis, qualitative case/process-tracing support, reproducibility and publication control.
 
-**Beta 3 scientific-status note.** The previously released/core statistical procedures retain their existing validation record. The new Paper 1--4 engines added in Research Studio Beta 3 are functional but **validation-required** unless explicitly marked otherwise; convergence alone is never treated as validation.
+**Validation status.** The core statistical procedures are validated against established R functions ([VALIDATION.md](VALIDATION.md)). The newer study engines (discrete choice, measurement invariance, QCA and panel models, qualitative-evidence support) are functional but **validation-required** unless explicitly marked otherwise; convergence alone is never treated as validation.
 
 
 | | |
 |---|---|
 | **Studio** | Local research workstation in English, Magyar or فارسی with persistent left navigation: **Home / Doctoral Programme / Bridge / Statistics / Document Audit / Privacy / Reproducibility / Publication**. Analysis modules follow **Upload → Configure → Run → Review → Export**. Data never leave your computer. |
 | **Reproducible** | Every result carries its *syntax* (JSON). `clockbind syntax run` re-creates the whole output from the data file, with a manifest (data hash, software versions, code hash). |
-| **Validation-aware** | `clockbind validate all` compares 50 core statistics with established R functions (50 of 50 pass; [VALIDATION.md](VALIDATION.md)). New Beta 3 DCE/HB/invariance/fsQCA/panel/survival/qualitative-support procedures carry explicit validation-required or methodological-support labels until frozen reference-case comparisons are completed. |
+| **Validation-aware** | `clockbind validate all` compares 50 core statistics with established R functions (50 of 50 pass; [VALIDATION.md](VALIDATION.md)). The newer DCE/HB/invariance/fsQCA/panel/survival/qualitative-support procedures carry explicit validation-required or methodological-support labels until frozen reference-case comparisons are completed. |
 | **Private** | Everything runs on your device; no telemetry; bundled fonts; a personal-data scan warns before analysis (GDPR / KVKK). See [PRIVACY.md](PRIVACY.md). |
 | **In your chat** | Connect ClockBind to Claude Desktop, Claude Code or any MCP chat app with one command. Your assistant runs the checks on files you name; only results come back (counts, levels, verdicts, cells to fix), never cell values. |
-| **Tested** | See [TESTING.md](TESTING.md). The released/core procedures retain their prior validation record; Beta 3 adds focused engineering tests and explicitly identifies procedures still requiring external reference validation. |
+| **Tested** | See [TESTING.md](TESTING.md). The core procedures retain their validation record; the newer engines have focused engineering tests and are explicitly identified as still requiring external reference validation. |
 | **Citable** | MIT licence, `CITATION.cff`, Zenodo DOI per release (see [RELEASE_GUIDE.md](RELEASE_GUIDE.md)). |
 
 ## Analyses
@@ -32,16 +32,16 @@
 - **Dimension reduction:** EFA (KMO, Bartlett, scree, ML/minres/principal, varimax/oblimin/promax); CFA via **lavaan**, with fit indices, standardised loadings, AVE and CR.
 - **Planning:** power and sample size (t, paired t, ANOVA, correlation, χ²).
 - **Doctoral modules:**
-  - Bridge screening with evidence levels;
+  - case screening with evidence levels (Studio: *Bridge*);
   - *Which clock binds?* counterfactual critical-path verdicts with ex-ante durations, the sign-stability rule for interval dates and a reactive-downstream sensitivity check;
   - screening-workbook validation: formula errors, uncalculated cells, dropdown compliance, links between sheets, override logs, verdict consistency;
   - *Repair-Binding* for activity networks under interval uncertainty: Binding / Cannot bind / Undetermined for each clock (two-evaluation test of Theorem 1, exact branch-and-bound witness search, documented-miss rule, OR nodes, dependency releases and cycles), robust after-S test and greedy successions (`clockbind repairbind`, MCP tool `repair_binding`);
-  - P3 multi-arm overlap weights (diagnostics, estimability gates, CR2 contrasts, cluster bootstrap);
-  - P1 conjoint AMCEs with CR2 by respondent.
-- **Paper 1 · DCE:** choice/design diagnostics; explicit outside-option MNL; Swait--Louviere relative-scale/preference-equality diagnostics; simulated-ML mixed logit; hierarchical-Bayes multinomial logit with respondent part-worths.
-- **Paper 2 · Measurement:** construct reliability; HTMT; CR/AVE from supplied CFA loadings; incremental validity (ΔR²); configural/metric/scalar/partial-scalar invariance via lavaan; longitudinal T1/T2 invariance with correlated uniquenesses; 12-month attrition diagnostics.
-- **Paper 3 · QCA & Panel:** fsQCA direct calibration; necessity analysis; truth tables; conservative minimisation without logical remainders; T1/T2 first-difference models; dyad discrepancy diagnostics; fsQCA and Cox survival are exploratory tools.
-- **Paper 4 · Qualitative:** researcher-coded case × code evidence matrices; provenance and chronology coverage; conflicting/negative-evidence retention; process-tracing test register (straw-in-the-wind, hoop, smoking-gun, doubly decisive); governance-form cross-case matrices.
+  - multi-arm overlap weights (diagnostics, estimability gates, CR2 contrasts, cluster bootstrap);
+  - conjoint AMCEs with CR2 by respondent.
+- **Discrete-choice models** (Studio group *Paper 1 · DCE*): choice/design diagnostics; explicit outside-option MNL; Swait–Louviere relative-scale/preference-equality diagnostics; simulated-ML mixed logit; hierarchical-Bayes multinomial logit with respondent part-worths.
+- **Measurement** (Studio group *Paper 2 · Measurement*): construct reliability; HTMT; CR/AVE from supplied CFA loadings; incremental validity (ΔR²); configural/metric/scalar/partial-scalar invariance via lavaan; longitudinal T1/T2 invariance with correlated uniquenesses; 12-month attrition diagnostics.
+- **QCA and panel models** (Studio group *Paper 3 · QCA & Panel*): fsQCA direct calibration; necessity analysis; truth tables; conservative minimisation without logical remainders; T1/T2 first-difference models; dyad discrepancy diagnostics; fsQCA and Cox survival are exploratory tools.
+- **Qualitative-evidence support** (Studio group *Paper 4 · Qualitative*): researcher-coded case × code evidence matrices; provenance and chronology coverage; conflicting/negative-evidence retention; process-tracing test register (straw-in-the-wind, hoop, smoking-gun, doubly decisive); governance-form cross-case matrices.
 - **Publication & preregistration:** local hash-locked DRAFT/FROZEN snapshots, explicit manuscript-result consistency registries and hashed submission bundles. ClockBind never claims external OSF/registry submission.
 
 ## Screening app (any device, offline)
@@ -71,7 +71,7 @@ If your study rules say that no case data may reach an AI tool (not even pseudon
    right-click → **Open** → **Open**. On macOS 15 or later, if there is no Open button: **System Settings → Privacy & Security → Open Anyway**.
 3. When the Terminal says *Done*, **ClockBind** is in your Applications folder (Home → Applications). Drag it to the Dock: one click opens the Studio.
 
-The Studio runs on your Mac and opens in your browser at `localhost:8501`; it works offline. R is optional for most of ClockBind, but required for CFA and the Paper 2 lavaan measurement-invariance workflows, and for re-running R-based validation.
+The Studio runs on your Mac and opens in your browser at `localhost:8501`; it works offline. R is optional for most of ClockBind, but required for CFA and the lavaan measurement-invariance workflows, and for re-running R-based validation.
 
 ## Command line
 ```
@@ -103,7 +103,7 @@ clockbind screen agreement --data author.xlsx --coder coder.xlsx --gates gates.j
 clockbind export ai-safe --workbook Bridge.xlsx --gates gates.json --output Bridge_AI_Safe_Export.zip
 clockbind connect claude-desktop                        # use ClockBind from your chat
 clockbind validate all                                  # regenerate legacy/core VALIDATION.md
-clockbind stats list                                    # Paper 1--4 + general statistics engines
+clockbind stats list                                    # all registered analyses
 clockbind publication prereg --file plan.json --output prereg.zip --status DRAFT
 clockbind publication audit --manuscript paper.docx --registry result_registry.json
 ```
@@ -121,7 +121,7 @@ clockbind audit docs --data folder --list-files               # opt in to local 
 In the Studio: **Bridge → Any personal data?** Drop Word, PDF, Excel, CSV, text or zip files. Google Docs must be downloaded first (select the files in Drive → Download gives a zip with Word/Excel copies). The CLI is safe-by-default: it prints aggregate counts only; file names are shown in the local Excel/PDF report, or in the terminal only with `--list-files`. Nested zip files are read locally with archive-size limits.
 
 ## Citing
-> Alavi, S. M. (2026). *ClockBind: a reproducible statistics studio for doctoral research* (Version 2.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25100815
+> Alavi, S. M. (2026). *ClockBind: a reproducible statistics studio for doctoral research* (Version 2.2.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25135272
 
 Cite the exact version you used. Each release has its own version DOI; the concept DOI https://doi.org/10.5281/zenodo.22989932 always points to the latest version.
 
@@ -133,9 +133,9 @@ Please also cite the underlying libraries named in each result (statsmodels, Sci
 - Computations come from established libraries. ClockBind adds the interface, provenance and validation; no AI runs inside the software.
 - Missing data: listwise deletion by default. Pre-specify your rule (e.g. multiple imputation) before analysing outcomes; multiple imputation is planned.
 - Cluster-robust tests use G − 1 degrees of freedom. clubSandwich uses Satterthwaite df, so p-values can differ slightly with few clusters even when SEs agree.
-- The P3 simulation assumptions (`clockbind/dgp`) are placeholders, not findings.
+- The simulation assumptions (`clockbind/dgp`) are placeholders, not findings.
 - ClockBind now supports structured qualitative evidence matrices and process-tracing registers, but it is not a replacement for full CAQDAS functions such as transcript annotation, multimedia coding or team codebook management in MAXQDA/NVivo/ATLAS.ti.
-- New Beta 3 confirmatory engines must be externally benchmarked on frozen validation cases before they are used as sole support for manuscript claims.
+- The newer confirmatory engines must be externally benchmarked on frozen validation cases before they are used as sole support for manuscript claims.
 
 Developed with the assistance of Claude (Anthropic); see [AI_ASSISTANCE.md](AI_ASSISTANCE.md). MIT licence.
 
